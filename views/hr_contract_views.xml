@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_contract_form_payroll_ma" model="ir.ui.view">
+        <field name="name">hr.contract.form.payroll.ma</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="contract_number" readonly="1" />
+                <field name="contract_type_ma" />
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page name="primes" string="Taxable Bonuses">
+                    <group>
+                        <group>
+                            <field name="prime_anciennete" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="prime_rendement" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                        <group>
+                            <field name="prime_responsabilite" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="prime_autre" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                        <group>
+                            <field name="total_primes" readonly="1"
+                                widget="monetary" options="{'currency_field': 'currency_id'}" />
+                        </group>
+                    </group>
+                </page>
+
+                <page name="indemnites" string="Exempt Allowances">
+                    <group>
+                        <group>
+                            <field name="indemnite_transport" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="indemnite_representation" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                        <group>
+                            <field name="indemnite_logement" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="indemnite_autre" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                        <group>
+                            <field name="total_indemnites" readonly="1"
+                                widget="monetary" options="{'currency_field': 'currency_id'}" />
+                        </group>
+                    </group>
+                </page>
+
+                <page name="cimr_logement" string="CIMR &amp; Benefits">
+                    <group string="CIMR">
+                        <field name="cimr_active" />
+                        <field name="taux_cimr_employee" invisible="not cimr_active"
+                            widget="percentage" />
+                        <field name="taux_cimr_employer" invisible="not cimr_active"
+                            widget="percentage" />
+                    </group>
+
+                    <group string="Social Housing">
+                        <field name="logement_social" />
+                        <field name="montant_logement_social" invisible="not logement_social"
+                            widget="monetary" options="{'currency_field': 'currency_id'}" />
+                    </group>
+
+                    <group string="Savings Plan">
+                        <field name="plan_epargne" />
+                        <field name="montant_plan_epargne" invisible="not plan_epargne"
+                            widget="monetary" options="{'currency_field': 'currency_id'}" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

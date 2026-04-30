@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Salary Structure -->
+    <record id="hr_payroll_salary_structure_employe_mensuel" model="hr.payroll.structure">
+        <field name="name">Paie Maroc</field>
+        <field name="code">MAROC</field>
+    </record>
+
+    <!-- SALARY RULES -->
+    <record id="hr_payroll_rules_CNSS1" model="hr.salary.rule">
+        <field name="category_id" ref="SALC" />
+        <field name="name">CNSS</field>
+        <field name="code">CNSS</field>
+        <field name="sequence">2156</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">4.48</field>
+        <field name="amount_percentage_base">
+            min(categories.BRUT,contract.employee_id.company_id.plafond_secu)</field>
+        <field name="appears_on_payslip" eval="True" />
+    </record>
+
+    <record id="hr_payroll_rules_CNSS_employer" model="hr.salary.rule">
+        <field name="category_id" ref="COMP" />
+        <field name="name">CNSS Patronale</field>
+        <field name="code">CNSSP</field>
+        <field name="sequence">2157</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">8.98</field>
+        <field name="amount_percentage_base">
+            min(categories.BRUT,contract.employee_id.company_id.plafond_secu)</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_payroll_rules_AMO_employe" model="hr.salary.rule">
+        <field name="category_id" ref="SALC" />
+        <field name="name">AMO Employe</field>
+        <field name="code">AMOE</field>
+        <field name="sequence">2040</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">2.26</field>
+        <field name="amount_percentage_base">categories.BRUT</field>
+        <field name="appears_on_payslip" eval="True" />
+    </record>
+
+    <record id="hr_payroll_rules_AMO_employer" model="hr.salary.rule">
+        <field name="category_id" ref="COMP" />
+        <field name="name">AMO patronale</field>
+        <field name="code">AMOP</field>
+        <field name="sequence">2045</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">2.26</field>
+        <field name="amount_percentage_base">categories.BRUT</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_payroll_rules_C1_employer" model="hr.salary.rule">
+        <field name="category_id" ref="COMP" />
+        <field name="name">Participation AMO</field>
+        <field name="code">C1PA</field>
+        <field name="sequence">2046</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">1.85</field>
+        <field name="amount_percentage_base">categories.BRUT</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_payroll_rules_frais_pro_patronal" model="hr.salary.rule">
+        <field name="category_id" ref="COMP" />
+        <field name="name">Frais Formation professionnelle</field>
+        <field name="code">FPRO</field>
+        <field name="sequence">2158</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">1.6</field>
+        <field name="amount_percentage_base">categories.BRUT</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_payroll_rules_alloc_fam" model="hr.salary.rule">
+        <field name="category_id" ref="COMP" />
+        <field name="name">Prestations familiales</field>
+        <field name="code">ALLOC</field>
+        <field name="sequence">2159</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">6.4</field>
+        <field name="amount_percentage_base">categories.BRUT</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_rule_brut" model="hr.salary.rule">
+        <field name="name">Salaire Brut</field>
+        <field name="code">BRUT</field>
+        <field name="sequence">1000</field>
+        <field name="category_id" ref="odooapp_hr_mdck_payroll.GROSS" />
+        <field name="amount_python_compute">result = categories.BASE + categories.INDM</field>
+        <field name="amount_select">code</field>
+        <field name="appears_on_payslip" eval="True" />
+    </record>
+
+    <record id="hr_rule_secu" model="hr.salary.rule">
+        <field name="name">Plafond Securite Sociale</field>
+        <field name="code">SECU</field>
+        <field name="sequence">1010</field>
+        <field name="category_id" ref="SECU" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = contract.employee_id.company_id.plafond_secu</field>
+    </record>
+
+    <record id="hr_payroll_rules_MARIE" model="hr.salary.rule">
+        <field name="category_id" ref="DEDIRPP" />
+        <field name="name">MARIE</field>
+        <field name="code">MARIE</field>
+        <field name="sequence">20446</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.marital=='married'</field>
+        <field name="amount_select">fix</field>
+        <field name="amount_fix">41.67</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_payroll_rules_ENF1" model="hr.salary.rule">
+        <field name="category_id" ref="DEDIRPP" />
+        <field name="name">Deduction pour Enfants</field>
+        <field name="code">F1</field>
+        <field name="sequence">20447</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.children &gt;= 1</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = min((employee.children*41.67),250)</field>
+    </record>
+
+    <record id="hr_rule_total_deductionimpot" model="hr.salary.rule">
+        <field name="name">Total Déductions d'impôt</field>
+        <field name="sequence">9999912</field>
+        <field name="category_id" ref="DEDIRPPS" />
+        <field name="code">TDEDIMP</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.DEDIRPP</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_payroll_rules_ded_sum_famille" model="hr.salary.rule">
+        <field name="category_id" ref="DEDIRPP" />
+        <field name="name">Déduction impôt famille</field>
+        <field name="code">DEDFAM</field>
+        <field name="sequence">20445</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.TDEDIMP</field>
+        <field name="appears_on_payslip" eval="True" />
+    </record>
+
+    <record id="hr_rule_total_charges_salariales" model="hr.salary.rule">
+        <field name="name">Total des charges salariales</field>
+        <field name="sequence">2510</field>
+        <field name="code">SALC</field>
+        <field name="category_id" ref="other_totals" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.SALC</field>
+    </record>
+
+    <record id="hr_rule_total_retenues" model="hr.salary.rule">
+        <field name="name">Total Retenues</field>
+        <field name="sequence">99999</field>
+        <field name="category_id" ref="other_totals" />
+        <field name="code">RET</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_python_compute">result = categories.RETENUES</field>
+    </record>
+
+    <record id="hr_rule_cumul_imposable" model="hr.salary.rule">
+        <field name="name">Cumul Imposable</field>
+        <field name="sequence">99999</field>
+        <field name="category_id" ref="C_IMP" />
+        <field name="code">C_IMP</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_python_compute">result = BRUT - categories.SALC</field>
+    </record>
+
+    <record id="hr_rule_cumul_imposableannuel" model="hr.salary.rule">
+        <field name="name">Cumul Imposable Annuel</field>
+        <field name="sequence">999999</field>
+        <field name="category_id" ref="C_IMPAN" />
+        <field name="code">C_IMPAN</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_python_compute">result = (BRUT - categories.SALC - FR2)*12</field>
+    </record>
+
+    <record id="hr_payroll_rules_frpro" model="hr.salary.rule">
+        <field name="category_id" ref="odooapp_hr_mdck_payroll.DED" />
+        <field name="name">FRPRO</field>
+        <field name="code">FR2</field>
+        <field name="sequence">204560</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">percentage</field>
+        <field name="amount_percentage">20</field>
+        <field name="amount_percentage_base">min(categories.BRUT,12500)</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_rule_cumul_impo_apres_ded" model="hr.salary.rule">
+        <field name="name">Cumul Imposable Après Déduction</field>
+        <field name="sequence">1999998</field>
+        <field name="category_id" ref="C_IMPDED" />
+        <field name="code">C_IMPDED</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_python_compute">result = C_IMPAN</field>
+    </record>
+
+    <record id="hr_payroll_rules_TRANCHE" model="hr.salary.rule">
+        <field name="code">I</field>
+        <field name="name">TRANCHEA</field>
+        <field name="sequence">1999999</field>
+        <field name="category_id" ref="TRANCHEIMPO" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = C_IMPDED &gt;= 40000</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = ((C_IMPDED*0.37)-27400 if ((C_IMPDED &gt;=
+            180000) and (C_IMPDED &lt;= 9999999))
+            else C_IMPDED*0.34-22000 if ((C_IMPDED &gt;= 100000) and (C_IMPDED &lt;= 179999))
+            else C_IMPDED*0.30-18000 if ((C_IMPDED &gt;= 80000) and (C_IMPDED &lt;= 99999))
+            else C_IMPDED*0.20-10000 if ((C_IMPDED &gt;= 60000) and (C_IMPDED &lt;= 79999))
+            else C_IMPDED*0.10-4000 if ((C_IMPDED &gt;= 40000) and (C_IMPDED &lt;= 59999))
+            else -0)</field>
+        <field name="appears_on_payslip" eval="False" />
+    </record>
+
+    <record id="hr_rule_IRPP" model="hr.salary.rule">
+        <field name="name">L'Impôt Général sur les revenus IGR</field>
+        <field name="sequence">8999999</field>
+        <field name="category_id" ref="IRPP" />
+        <field name="code">IRPP</field>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result =
+            ((categories.TRANCHEIMPO)/12)-categories.DEDIRPP</field>
+        <field name="appears_on_payslip" eval="True" />
+    </record>
+
+    <record id="hr_salary_rule_av_sal" model="hr.salary.rule">
+        <field name="code">AVS</field>
+        <field name="name">Avance sur Salaire</field>
+        <field name="sequence">9999913</field>
+        <field name="category_id" ref="AVSAL" />
+        <field name="condition_select">python</field>
+        <field name="amount_select">code</field>
+        <field name="condition_python">result = employee.av_sal &gt; 0</field>
+        <field name="amount_python_compute">result = employee.av_sal</field>
+        <field name="appears_on_payslip" eval="True" />
+    </record>
+
+    <record id="hr_rule_total_charges_patronales" model="hr.salary.rule">
+        <field name="name">Total Charges Patronales</field>
+        <field name="sequence">150000</field>
+        <field name="code">TCOMP</field>
+        <field name="category_id" ref="other_totals" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.COMP</field>
+    </record>
+
+    <record id="hr_rule_total" model="hr.salary.rule">
+        <field name="name">Cout total pour l'entreprise</field>
+        <field name="sequence">200000</field>
+        <field name="code">TOTAL</field>
+        <field name="category_id" ref="TOTAL" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BRUT + categories.COMP</field>
+    </record>
+
+    <record id="hr_rule_net" model="hr.salary.rule">
+        <field name="name">Net</field>
+        <field name="code">NET</field>
+        <field name="sequence">90000006</field>
+        <field name="category_id" ref="odooapp_hr_mdck_payroll.NET" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = round(categories.BRUT - categories.RETENUES -
+            categories.AVSAL)</field>
+        <field name="appears_on_payslip" eval="True" />
+    </record>
+
+    <!-- Link rules to structure -->
+    <record id="hr_payroll_salary_structure_employe_mensuel" model="hr.payroll.structure">
+        <field name="rule_ids"
+            eval="[(6, 0, [
+            ref('hr_payroll_rules_CNSS1'),
+            ref('hr_payroll_rules_CNSS_employer'),
+            ref('hr_payroll_rules_AMO_employe'),
+            ref('hr_payroll_rules_AMO_employer'),
+            ref('hr_payroll_rules_C1_employer'),
+            ref('hr_payroll_rules_frais_pro_patronal'),
+            ref('hr_payroll_rules_alloc_fam'),
+            ref('hr_rule_brut'),
+            ref('hr_rule_secu'),
+            ref('hr_payroll_rules_MARIE'),
+            ref('hr_payroll_rules_ENF1'),
+            ref('hr_rule_total_deductionimpot'),
+            ref('hr_payroll_rules_ded_sum_famille'),
+            ref('hr_rule_total_charges_salariales'),
+            ref('hr_rule_total_retenues'),
+            ref('hr_rule_cumul_imposable'),
+            ref('hr_rule_cumul_imposableannuel'),
+            ref('hr_payroll_rules_frpro'),
+            ref('hr_rule_cumul_impo_apres_ded'),
+            ref('hr_payroll_rules_TRANCHE'),
+            ref('hr_rule_IRPP'),
+            ref('hr_salary_rule_av_sal'),
+            ref('hr_rule_total_charges_patronales'),
+            ref('hr_rule_total'),
+            ref('hr_rule_net'),
+        ])]" />
+    </record>
+
+</odoo>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_contract_cdd_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center">
+                            <h2>CONTRAT DE TRAVAIL À DURÉE DÉTERMINÉE (CDD)</h2>
+                            <p>N° <span t-field="o.contract_number"/></p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <p><strong>Entre les soussignés:</strong></p>
+                            
+                            <p><strong>L'EMPLOYEUR:</strong><br/>
+                            Société: <span t-field="o.company_id.name"/><br/>
+                            Adresse: <span t-field="o.company_id.street"/>, <span t-field="o.company_id.city"/><br/>
+                            IF: <span t-field="o.company_id.vat"/>
+                            </p>
+                            
+                            <p class="mt-3"><strong>D'UNE PART,</strong></p>
+                            
+                            <p class="mt-3"><strong>ET L'EMPLOYÉ:</strong><br/>
+                            Nom: <span t-field="o.employee_id.name"/><br/>
+                            CIN: <span t-field="o.employee_id.cin"/><br/>
+                            Adresse: <span t-field="o.employee_id.address_home_id"/>
+                            </p>
+                            
+                            <p class="mt-3"><strong>D'AUTRE PART,</strong></p>
+                            
+                            <p class="mt-4"><strong>IL A ÉTÉ CONVENU CE QUI SUIT:</strong></p>
+                            
+                            <p><strong>Article 1 - Objet:</strong><br/>
+                            Le présent contrat a pour objet l'engagement de l'employé en qualité de:
+                            <strong><span t-field="o.job_id.name"/></strong>
+                            </p>
+                            
+                            <p><strong>Article 2 - Durée:</strong><br/>
+                            Le contrat est conclu pour une durée déterminée du 
+                            <strong><span t-field="o.date_start"/></strong> au 
+                            <strong><span t-field="o.date_end"/></strong>
+                            </p>
+                            
+                            <p><strong>Article 3 - Rémunération:</strong><br/>
+                            Le salaire de base mensuel est fixé à: 
+                            <strong><span t-field="o.wage" 
+                                         t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></strong>
+                            </p>
+                            
+                            <t t-if="o.total_primes > 0">
+                                <p>Primes: <span t-field="o.total_primes" 
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></p>
+                            </t>
+                            
+                            <t t-if="o.total_indemnites > 0">
+                                <p>Indemnités: <span t-field="o.total_indemnites" 
+                                                    t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></p>
+                            </t>
+                            
+                            <p><strong>Article 4 - Horaire de travail:</strong><br/>
+                            L'horaire de travail est conforme à la législation en vigueur.
+                            </p>
+                            
+                            <p><strong>Article 5 - Dispositions légales:</strong><br/>
+                            Le présent contrat est soumis aux dispositions du Code du Travail marocain.
+                            </p>
+                        </div>
+                        
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <p><strong>Fait à <span t-field="o.company_id.city"/></strong></p>
+                                <p><strong>Le <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/></strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-5">
+                            <div class="col-6 text-center">
+                                <p><strong>L'Employeur</strong></p>
+                                <t t-if="o.company_id.signature_digitale">
+                                    <img t-att-src="'data:image/png;base64,%s' % o.company_id.signature_digitale.decode('utf-8')" 
+                                         style="max-height: 80px;"/>
+                                </t>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p><strong>L'Employé</strong></p>
+                                <p>(Signature)</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

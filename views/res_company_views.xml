@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_payroll_ma" model="ir.ui.view">
+        <field name="name">res.company.form.payroll.ma</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="payroll_maroc" string="Morocco Payroll">
+                    <group string="Limits">
+                        <field name="plafond_secu" widget="monetary"
+                            options="{'currency_field': 'currency_id'}" />
+                        <field name="frais_pro_plafond" widget="monetary"
+                            options="{'currency_field': 'currency_id'}" />
+                    </group>
+
+                    <group string="CNSS Rates">
+                        <group>
+                            <field name="taux_cnss_employee" widget="percentage" />
+                            <field name="taux_cnss_employer" widget="percentage" />
+                        </group>
+                        <group>
+                            <field name="nombre_employes" />
+                        </group>
+                    </group>
+
+                    <group string="AMO Rates">
+                        <group>
+                            <field name="taux_amo_employee" widget="percentage" />
+                            <field name="taux_amo_employer" widget="percentage" />
+                        </group>
+                        <group>
+                            <field name="taux_amo_participation" widget="percentage" />
+                        </group>
+                    </group>
+
+                    <group string="Other Contributions">
+                        <field name="taux_formation" widget="percentage" />
+                        <field name="taux_allocations" widget="percentage" />
+                    </group>
+
+                    <group string="IRPP Brackets">
+                        <group string="Bracket 1">
+                            <field name="irpp_tranche_1_min" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_1_max" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_1_taux" widget="percentage" />
+                            <field name="irpp_tranche_1_deduc" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                        <group string="Bracket 2">
+                            <field name="irpp_tranche_2_min" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_2_max" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_2_taux" widget="percentage" />
+                            <field name="irpp_tranche_2_deduc" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                    </group>
+
+                    <group string="IRPP Brackets (continued)">
+                        <group string="Bracket 3">
+                            <field name="irpp_tranche_3_min" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_3_max" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_3_taux" widget="percentage" />
+                            <field name="irpp_tranche_3_deduc" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                        <group string="Bracket 4">
+                            <field name="irpp_tranche_4_min" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_4_max" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                            <field name="irpp_tranche_4_taux" widget="percentage" />
+                            <field name="irpp_tranche_4_deduc" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                    </group>
+
+                    <group string="Bracket 5">
+                        <field name="irpp_tranche_5_min" widget="monetary"
+                            options="{'currency_field': 'currency_id'}" />
+                        <field name="irpp_tranche_5_taux" widget="percentage" />
+                        <field name="irpp_tranche_5_deduc" widget="monetary"
+                            options="{'currency_field': 'currency_id'}" />
+                    </group>
+
+                    <group string="IRPP Deductions">
+                        <field name="irpp_deduction_marie" widget="monetary"
+                            options="{'currency_field': 'currency_id'}" />
+                        <field name="irpp_deduction_enfant" widget="monetary"
+                            options="{'currency_field': 'currency_id'}" />
+                        <field name="irpp_max_enfants" />
+                    </group>
+
+                    <group string="Professional Expenses">
+                        <field name="frais_pro_taux" widget="percentage" />
+                    </group>
+
+                    <group string="Company Information">
+                        <field name="org_ss" />
+                        <field name="conv_coll" />
+                    </group>
+
+                    <group string="Digital Signature">
+                        <field name="signature_digitale" widget="image" />
+                        <field name="nom_signataire" />
+                        <field name="fonction_signataire" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

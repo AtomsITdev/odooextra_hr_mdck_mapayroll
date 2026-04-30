@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Employee Matricule Sequence -->
+    <record id="seq_hr_employee_matricule" model="ir.sequence">
+        <field name="name">Employee Matricule</field>
+        <field name="code">hr.employee.matricule</field>
+        <field name="prefix">EMP</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+    </record>
+    
+    <!-- Contract Number Sequence -->
+    <record id="seq_hr_contract_number" model="ir.sequence">
+        <field name="name">Contract Number</field>
+        <field name="code">hr.contract.number</field>
+        <field name="prefix">CTR</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+    </record>
+</odoo>

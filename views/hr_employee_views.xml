@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_payroll_ma" model="ir.ui.view">
+        <field name="name">hr.employee.form.payroll.ma</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='work_email']" position="after">
+                <field name="matricule" readonly="1" />
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page name="payroll_maroc" string="Morocco Payroll">
+                    <group string="Affiliation Numbers" name="affiliation_numbers">
+                        <group>
+                            <field name="cin" />
+                            <field name="matricule_cnss" />
+                        </group>
+                        <group>
+                            <field name="matricule_cimr" />
+                            <field name="matricule_mut" />
+                        </group>
+                    </group>
+
+                    <group string="Seniority" name="seniority">
+                        <group>
+                            <field name="anciennete_annees" readonly="1" />
+                            <field name="anciennete_mois" readonly="1" />
+                        </group>
+                    </group>
+
+                    <group string="Payroll Variables" name="payroll_vars">
+                        <group>
+                            <field name="abs" />
+                            <field name="av_sal" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                        <group>
+                            <field name="rem_mut" widget="monetary"
+                                options="{'currency_field': 'currency_id'}" />
+                        </group>
+                    </group>
+
+                    <group string="Overtime" name="overtime">
+                        <group>
+                            <field name="hs25" />
+                            <field name="hs50" />
+                            <field name="hs100" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

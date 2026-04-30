@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payslip_form_payroll_ma" model="ir.ui.view">
+        <field name="name">hr.payslip.form.payroll.ma</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="odooapp_hr_mdck_payroll.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='paid']" position="after">
+                <field name="payment_mode"/>
+                <field name="signed"/>
+                <field name="signature_date" invisible="not signed"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_payroll_maroc_root"
+              name="Paie Maroc"
+              parent="odooapp_hr_mdck_payroll.menu_hr_payroll_root"
+              sequence="50"/>
+    
+    <menuitem id="menu_cnss_declaration"
+              name="Déclaration CNSS"
+              parent="menu_payroll_maroc_root"
+              action="action_hr_payroll_cnss_declaration"
+              sequence="10"/>
+    
+    <menuitem id="menu_etat_9421"
+              name="Etat 9421 (XML)"
+              parent="menu_payroll_maroc_root"
+              action="action_hr_payroll_etat_9421"
+              sequence="20"/>
+</odoo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payslip_ma" model="ir.actions.report">
+        <field name="name">Bulletin de Paie (Maroc)</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odooextra_hr_mdck_mapayroll.report_payslip_ma_template</field>
+        <field name="report_file">odooextra_hr_mdck_mapayroll.report_payslip_ma_template</field>
+        <field name="binding_model_id" ref="odooapp_hr_mdck_payroll.model_hr_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <record id="action_report_contract_cdd" model="ir.actions.report">
+        <field name="name">Contrat CDD</field>
+        <field name="model">hr.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odooextra_hr_mdck_mapayroll.report_contract_cdd_template</field>
+        <field name="report_file">odooextra_hr_mdck_mapayroll.report_contract_cdd_template</field>
+        <field name="binding_model_id" ref="hr_contract.model_hr_contract"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <record id="action_report_contract_cdi" model="ir.actions.report">
+        <field name="name">Contrat CDI</field>
+        <field name="model">hr.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odooextra_hr_mdck_mapayroll.report_contract_cdi_template</field>
+        <field name="report_file">odooextra_hr_mdck_mapayroll.report_contract_cdi_template</field>
+        <field name="binding_model_id" ref="hr_contract.model_hr_contract"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <record id="action_report_contract_stage" model="ir.actions.report">
+        <field name="name">Convention Stage</field>
+        <field name="model">hr.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odooextra_hr_mdck_mapayroll.report_contract_stage_template</field>
+        <field name="report_file">odooextra_hr_mdck_mapayroll.report_contract_stage_template</field>
+        <field name="binding_model_id" ref="hr_contract.model_hr_contract"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <record id="action_report_certificat_travail" model="ir.actions.report">
+        <field name="name">Certificat de Travail</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odooextra_hr_mdck_mapayroll.report_certificat_travail_template</field>
+        <field name="report_file">odooextra_hr_mdck_mapayroll.report_certificat_travail_template</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <record id="action_report_attestation_salaire" model="ir.actions.report">
+        <field name="name">Attestation de Salaire</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odooextra_hr_mdck_mapayroll.report_attestation_salaire_template</field>
+        <field name="report_file">odooextra_hr_mdck_mapayroll.report_attestation_salaire_template</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

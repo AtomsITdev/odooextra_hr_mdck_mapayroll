@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_payroll_cnss_declaration_user,hr.payroll.cnss.declaration.user,model_hr_payroll_cnss_declaration,odooapp_hr_mdck_payroll.group_hr_payroll_user,1,1,1,1
+access_hr_payroll_cnss_declaration_manager,hr.payroll.cnss.declaration.manager,model_hr_payroll_cnss_declaration,odooapp_hr_mdck_payroll.group_hr_payroll_manager,1,1,1,1
+access_hr_payroll_etat_9421_user,hr.payroll.etat.9421.user,model_hr_payroll_etat_9421,odooapp_hr_mdck_payroll.group_hr_payroll_user,1,1,1,1
+access_hr_payroll_etat_9421_manager,hr.payroll.etat.9421.manager,model_hr_payroll_etat_9421,odooapp_hr_mdck_payroll.group_hr_payroll_manager,1,1,1,1

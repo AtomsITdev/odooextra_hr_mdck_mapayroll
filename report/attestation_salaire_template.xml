@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_attestation_salaire_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center mt-5">
+                            <h2>ATTESTATION DE SALAIRE</h2>
+                        </div>
+                        
+                        <div class="mt-5">
+                            <p>Je soussigné(e), représentant légal de la société:</p>
+                            
+                            <p class="ml-4">
+                                <strong><span t-field="o.company_id.name"/></strong><br/>
+                                Adresse: <span t-field="o.company_id.street"/>, <span t-field="o.company_id.city"/><br/>
+                                IF: <span t-field="o.company_id.vat"/>
+                            </p>
+                            
+                            <p class="mt-4">Atteste que:</p>
+                            
+                            <p class="ml-4">
+                                <strong>M./Mme. <span t-field="o.name"/></strong><br/>
+                                CIN: <span t-field="o.cin"/><br/>
+                                N° CNSS: <span t-field="o.matricule_cnss"/><br/>
+                                Matricule: <span t-field="o.matricule"/>
+                            </p>
+                            
+                            <p class="mt-4">
+                                Travaille au sein de notre société en qualité de 
+                                <strong><span t-field="o.job_id.name"/></strong>
+                            </p>
+                            
+                            <p t-if="o.contract_id" class="mt-3">
+                                Depuis le <strong><span t-field="o.contract_id.date_start"/></strong>
+                            </p>
+                            
+                            <p t-if="o.contract_id" class="mt-3">
+                                Et perçoit un salaire mensuel de:
+                            </p>
+                            
+                            <table class="table table-sm mt-3" t-if="o.contract_id" style="width: 60%; margin-left: auto; margin-right: auto;">
+                                <tr>
+                                    <td><strong>Salaire de base:</strong></td>
+                                    <td class="text-right">
+                                        <span t-field="o.contract_id.wage" 
+                                              t-options='{"widget": "monetary", "display_currency": o.contract_id.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.contract_id.total_primes > 0">
+                                    <td><strong>Primes:</strong></td>
+                                    <td class="text-right">
+                                        <span t-field="o.contract_id.total_primes" 
+                                              t-options='{"widget": "monetary", "display_currency": o.contract_id.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.contract_id.total_indemnites > 0">
+                                    <td><strong>Indemnités:</strong></td>
+                                    <td class="text-right">
+                                        <span t-field="o.contract_id.total_indemnites" 
+                                              t-options='{"widget": "monetary", "display_currency": o.contract_id.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <p class="mt-4">
+                                Cette attestation est délivrée pour servir et valoir ce que de droit.
+                            </p>
+                        </div>
+                        
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <p><strong>Fait à <span t-field="o.company_id.city"/></strong></p>
+                                <p><strong>Le <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/></strong></p>
+                            </div>
+                            <div class="col-6 text-right">
+                                <t t-if="o.company_id.signature_digitale">
+                                    <p><span t-field="o.company_id.nom_signataire"/></p>
+                                    <p><span t-field="o.company_id.fonction_signataire"/></p>
+                                    <img t-att-src="'data:image/png;base64,%s' % o.company_id.signature_digitale.decode('utf-8')" 
+                                         style="max-height: 80px;"/>
+                                </t>
+                                <t t-else="">
+                                    <p><strong>Signature et Cachet</strong></p>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
